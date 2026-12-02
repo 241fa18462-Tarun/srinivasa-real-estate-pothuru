@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: srinivasa-real-estate
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: .

@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Srinivasa Real Estate Consultancy | Pothuru &amp; Guntur Prime Land Plots</title>
+  <link rel="icon" type="image/png" href="./assets/favicon.png" />
+  <link rel="shortcut icon" type="image/png" href="./assets/favicon.png" />
+  <link rel="apple-touch-icon" href="./assets/favicon.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- Avant Garde Gothic style (Questrial / Poppins) + Cooper BT style (Fraunces Soft Bold/Black) + Telugu Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,SOFT,wght@0,9..144,100,600..900;1,9..144,100,600..800&family=Noto+Sans+Telugu:wght@400;500;600;700;800;900&family=Noto+Serif+Telugu:wght@600;700;800&family=Poppins:wght@400;500;600;700&family=Questrial&family=Ramabhadra&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: {
+              50: '#FAF9F5',
+              100: '#F7F5EE',
+              200: '#EFECE1',
+              300: '#E3DEC9',
+            },
+            forest: {
+              50: '#EEF5F0',
+              100: '#D6E8DB',
+              600: '#276134',
+              700: '#1F4E29',
+              800: '#193E21',
+              900: '#122E18',
+            },
+            brandnavy: {
+              800: '#193547',
+              900: '#132A38',
+            },
+            terracotta: {
+              500: '#F05A28',
+              600: '#D94B1C',
+            },
+            gold: {
+              500: '#C59B27',
+              600: '#A88019',
+            }
+          },
+          fontFamily: {
+            avant: ['"Questrial"', '"Poppins"', '"Noto Sans Telugu"', 'sans-serif'],
+            cooper: ['"Fraunces"', '"Noto Serif Telugu"', 'Georgia', 'serif'],
+          },
+          boxShadow: {
+            soft: '0 4px 24px -2px rgba(19, 42, 56, 0.08)',
+            card: '0 2px 14px rgba(19, 42, 56, 0.06)',
+            float: '0 14px 36px -6px rgba(19, 42, 56, 0.14)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Avant Garde Gothic geometric clean sans for body & UI controls */
+    body {
+      background-color: #F7F5EE;
+      color: #132A38;
+      font-family: 'Questrial', 'Poppins', 'Noto Sans Telugu', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Cooper BT rounded, soft heavy serif aesthetic for main brand & display headlines */
+    .font-cooper-display {
+      font-family: 'Fraunces', 'Noto Serif Telugu', Georgia, serif;
+      font-variation-settings: "SOFT" 100, "opsz" 72;
+      letter-spacing: -0.025em;
+    }
+
+    /* Avant Garde Gothic crisp geometric lettering */
+    .font-avant-gothic {
+      font-family: 'Questrial', 'Poppins', 'Noto Sans Telugu', sans-serif;
+      letter-spacing: -0.01em;
+    }
+
+    /* Scenic Rolling Hills & Sky Hero Backdrop inspired by the reference image */
+    .scenic-hero-bg {
+      background:
+        radial-gradient(ellipse at 18% 12%, rgba(255, 255, 255, 0.92) 0%, rgba(226, 238, 248, 0.78) 45%, rgba(203, 224, 242, 0.65) 100%),
+        linear-gradient(180deg, #DCEAF6 0%, #EDF3F7 52%, #F7F5EE 100%);
+    }
+
+    :root {
+      color-scheme: light;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-forest-700 selection:text-white">
+
+  <!-- Toast Notification Banner -->
+  <div id="toastBanner" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 translate-y-4 opacity-0">
+    <div class="bg-brandnavy-900 text-white px-5 py-3.5 rounded-xl shadow-float flex items-center gap-3 border border-white/15 max-w-sm">
+      <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-300 flex items-center justify-center shrink-0">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+      </span>
+      <p id="toastMessage" class="text-sm font-medium leading-snug font-avant-gothic"></p>
+    </div>
+  </div>
+
+  <!-- ================= HEADER / NAVBAR ================= -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-cream-300/80 shadow-2xs">
+    <div class="max-w-[1360px] mx-auto px-3 sm:px-6 lg:px-10 py-3 flex items-center justify-between gap-2 sm:gap-3">
+      
+      <!-- Brand Logo (Top Left) -->
+      <a href="#" onclick="resetAllFilters(); return false;" class="flex items-center gap-2 sm:gap-3 min-w-0 shrink group">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-white border border-cream-300 shadow-xs flex items-center justify-center p-0.5 overflow-hidden group-hover:border-forest-600 transition shrink-0">
+          <img src="./assets/logo.png" alt="Srinivasa Real Estate Consultancy Logo" class="w-full h-full object-contain" />
+        </div>
+        <div class="leading-tight min-w-0">
+          <div data-i18n="brand_main" class="font-cooper-display text-[16px] sm:text-[23px] font-extrabold text-brandnavy-900 tracking-tight uppercase truncate">SRINIVASA</div>
+          <div data-i18n="brand_sub" class="font-avant-gothic text-[8.5px] sm:text-[11px] font-semibold tracking-[0.08em] sm:tracking-[0.14em] text-forest-700 uppercase truncate">REAL ESTATE CONSULTANCY</div>
+        </div>
+      </a>
+
+      <!-- Right Action Controls -->
+      <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+        
+        <!-- English / Telugu Language Switcher -->
+        <div class="inline-flex items-center bg-cream-100 border border-cream-300 rounded-full p-0.5 shadow-2xs" role="group" aria-label="Language Switcher">
+          <button type="button" id="langEnBtn" onclick="setLanguage('en')" class="px-2 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-bold transition bg-brandnavy-900 text-white cursor-pointer">
+            EN
+          </button>
+          <button type="button" id="langTeBtn" onclick="setLanguage('te')" class="px-2 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-bold transition text-brandnavy-800 hover:text-forest-700 cursor-pointer">
+            తెలుగు
+          </button>
+        </div>
+
+        <!-- WhatsApp Button -->
+        <a href="https://api.whatsapp.com/send/?phone=%2B916300943754&text&type=phone_number&app_absent=0"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="inline-flex items-center gap-1.5 bg-forest-700 hover:bg-forest-800 text-white text-xs sm:text-[13.5px] font-semibold px-2.5 sm:px-4 py-2 rounded-full shadow-xs transition active:scale-95">
+          <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24">
+            <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.477 1.332 4.992L2 22l5.168-1.355a9.926 9.926 0 0 0 4.863 1.27h.004c5.515 0 9.969-4.454 9.969-9.969A9.93 9.93 0 0 0 19.08 4.92 9.914 9.914 0 0 0 12.031 2zm5.816 14.277c-.246.691-1.43 1.324-1.984 1.406-.508.078-1.148.109-1.855-.117-.43-.137-.98-.32-1.684-.625-2.961-1.277-4.895-4.262-5.043-4.457-.148-.195-1.203-1.602-1.203-3.055 0-1.453.762-2.168 1.031-2.465.27-.297.59-.371.785-.371.195 0 .391.004.563.012.18.008.422-.07.66.504.246.59.836 2.039.91 2.188.074.148.121.32.023.516-.098.195-.148.32-.293.492-.148.172-.309.383-.441.516-.148.148-.301.309-.129.605.172.297.766 1.262 1.645 2.043 1.133 1.008 2.086 1.32 2.383 1.469.297.148.469.125.641-.074.172-.195.738-.859.934-1.156.195-.297.391-.246.66-.148.27.098 1.719.813 2.012.961.297.148.492.223.566.348.074.125.074.715-.172 1.406z"/>
+          </svg>
+          <span data-i18n="whatsapp_btn" class="hidden sm:inline">WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= EXPANDED SCENIC HERO + NON-STOP LOOPING VIDEO SHOWCASE ================= -->
+  <section class="scenic-hero-bg relative overflow-hidden border-b border-cream-300/80 pt-6 pb-10 sm:pt-8 sm:pb-14">
+    <!-- Subtle Rolling Green Meadow Hill SVG Silhouette at Bottom of Hero -->
+    <svg class="pointer-events-none absolute bottom-0 left-0 w-full h-28 sm:h-40 opacity-30" viewBox="0 0 1440 220" preserveAspectRatio="none">
+      <path d="M0,140 C360,60 720,190 1080,110 C1260,70 1380,95 1440,115 L1440,220 L0,220 Z" fill="#5D8A2F"/>
+      <path d="M0,175 C420,120 880,210 1440,145 L1440,220 L0,220 Z" fill="#276134"/>
+    </svg>
+
+    <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
+      
+      <!-- Expanded Attractive Video Frame with Dynamic Curved Corners (Endless Non-Stop Playback) -->
+      <div style="border-radius: 36px 14px 36px 14px;" class="max-w-[880px] mx-auto overflow-hidden bg-cream-50 border border-white/90 shadow-[0_20px_48px_-10px_rgba(19,42,56,0.22)] mb-8 sm:mb-10">
+        <div class="relative w-full aspect-video bg-cream-50">
+          <video
+            id="brandIntroVideo"
+            class="w-full h-full object-cover block"
+            src="./assets/intro-video.mp4"
+            autoplay
+            loop
+            muted
+            playsinline
+            preload="auto"
+            aria-label="Srinivasa Real Estate Consultancy Pothuru Official Intro Video">
+            <source src="./assets/intro-video.mp4" type="video/mp4" />
+          </video>
+
+          <!-- Top-Right Live Badge -->
+          <div class="absolute top-3.5 right-3.5 sm:top-5 sm:right-5 bg-brandnavy-900/90 backdrop-blur-xs text-white px-3.5 py-1.5 rounded-full shadow-sm flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+            <span data-i18n="video_live_tag" class="text-[11px] sm:text-xs font-semibold tracking-wider uppercase font-avant-gothic">Pothuru • Guntur</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Hero Top Grid + Full-Width Search Card Section -->
+      <div id="featured-lands" class="z-20 min-w-0">
+        <!-- Hero 2-Column Row: Headline + Buttons on LEFT, Interactive Map Card on RIGHT -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+          <div class="lg:col-span-7 min-w-0">
+            <div data-i18n="hero_kicker" class="font-avant-gothic text-sm sm:text-base font-bold uppercase tracking-[0.14em] text-brandnavy-800 mb-2">
+              Trusted Land &amp; Plot Consultancy
+            </div>
+            <h1 id="heroTitle" class="font-cooper-display text-4xl sm:text-5xl lg:text-[54px] font-extrabold text-brandnavy-900 leading-[1.06]">
+              <span data-i18n="hero_title_part1">Find and Invest in</span>
+              <span data-i18n="hero_title_highlight" class="block sm:inline text-forest-700">Prime Land Plots</span>
+            </h1>
+            <p id="heroSubtitle" data-i18n="hero_subtitle" class="mt-4 font-avant-gothic text-base sm:text-[17.5px] text-brandnavy-800/90 max-w-2xl leading-relaxed">
+              Explore verified, surveyed lands for agricultural, residential, and commercial use around Pothuru (Potturu) &amp; Guntur.
+            </p>
+
+            <!-- Mode Tabs -->
+            <div class="mt-6 flex flex-wrap items-center gap-2.5">
+              <button type="button" id="tabBuyLand" onclick="setHeroTab('buy')" data-i18n="tab_buy" class="px-5 py-2.5 rounded-xl bg-brandnavy-900 text-white text-sm sm:text-[15px] font-semibold shadow-xs transition">
+                Buy Land
+              </button>
+              <span data-i18n="tab_sell" class="px-5 py-2.5 rounded-xl bg-white text-brandnavy-900 border border-cream-300 text-sm sm:text-[15px] font-semibold shadow-2xs">
+                Sell Your Land
+              </span>
+              <button type="button" onclick="openVillageDirectoryModal()" class="ml-auto sm:ml-2 inline-flex items-center gap-1.5 text-xs sm:text-[13.5px] font-semibold text-forest-800 hover:text-forest-950 bg-white/90 border border-forest-200 px-3.5 py-2.5 rounded-xl shadow-2xs transition">
+                <svg class="w-4 h-4 text-terracotta-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                <span data-i18n="nearby_badge">7 Locations</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Column: Compact Official Office Map Box -->
+          <div id="gis-map-section" class="lg:col-span-5 z-10 min-w-0">
+            <div class="bg-white rounded-2xl border border-cream-300 shadow-float overflow-hidden">
+              <div class="px-3.5 py-2.5 bg-brandnavy-900 text-white flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="w-2.5 h-2.5 rounded-full bg-terracotta-500 shrink-0"></span>
+                  <span data-i18n="map_card_title" class="text-[12.5px] sm:text-[13px] font-bold truncate">SRINIVASA REAL ESTATE CONSULTANCY — Official Office</span>
+                </div>
+                <a href="https://www.google.com/local/place/fid/0x3a4a75913c3bbfb3:0x55b128fee70f7bc4/photosphere?iu=https://streetviewpixels-pa.googleapis.com/v1/thumbnail%253Fpanoid=w2p5tRFsHPe4L_GSAseuYw&amp;cb_client=lu.gallery.gps&amp;w=160&amp;h=106&amp;yaw=54.217834&amp;pitch=0&amp;thumbfov=100&amp;ik=CAISFncycDV0UkZzSFBlNExfR1NBc2V1WXc=&amp;vp=DRDfWEI"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="shrink-0 text-[11.5px] font-semibold bg-terracotta-500 hover:bg-terracotta-600 text-white px-2.5 py-1 rounded-lg transition inline-flex items-center gap-1">
+                  <span data-i18n="map_open_btn">Street View / Directions</span>
+                  <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                </a>
+              </div>
+
+              <!-- Live Embedded Google Map centered on Official Office (16.2682303, 80.3686598) -->
+              <div class="relative h-[195px] sm:h-[215px] w-full bg-cream-100">
+                <iframe
+                  id="pothuruMapFrame"
+                  title="Srinivasa Real Estate Consultancy Official Office Map"
+                  src="https://www.google.com/maps?q=16.2682303,80.3686598&z=18&output=embed"
+                  class="w-full h-full border-0"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+              </div>
+
+              <!-- Quick Map Focus Pills (Official Office + 7 Locations) -->
+              <div class="px-3.5 py-2.5 bg-cream-50 border-t border-cream-200">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span data-i18n="quick_map_focus" class="text-[11px] font-bold text-brandnavy-900 uppercase tracking-wide">Quick Map Focus:</span>
+                  <button type="button" onclick="selectVillageFromMap('office')" data-i18n="official_office_pin" class="text-[11px] font-bold text-terracotta-600 hover:underline">Official Office Pin</button>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                  <button type="button" onclick="selectVillageFromMap('office')" data-i18n="loc_office_pill" class="px-2.5 py-1 rounded-md text-[11.5px] font-semibold bg-brandnavy-900 text-white hover:bg-brandnavy-800 transition">Official Office</button>
+                  <button type="button" onclick="selectVillageFromMap('Potturu')" data-i18n="loc_potturu" class="px-2.5 py-1 rounded-md text-[11.5px] font-medium bg-white border border-cream-300 text-brandnavy-900 hover:border-forest-600 transition">Potturu</button>
+                  <button type="button" onclick="selectVillageFromMap('Nallapadu Road, Adarsh Nagar')" data-i18n="loc_nallapadu" class="px-2.5 py-1 rounded-md text-[11.5px] font-medium bg-white border border-cream-300 text-brandnavy-900 hover:border-forest-600 transition">Nallapadu Road, Adarsh Nagar</button>
+                  <button type="button" onclick="selectVillageFromMap('Naidu Peta')" data-i18n="loc_naidupeta" class="px-2.5 py-1 rounded-md text-[11.5px] font-medium bg-white border border-cream-300 text-brandnavy-900 hover:border-forest-600 transition">Naidu Peta</button>
+                  <button type="button" onclick="selectVillageFromMap('Obulanaidupalem')" data-i18n="loc_obulanaidupalem" class="px-2.5 py-1 rounded-md text-[11.5px] font-medium bg-white border border-cream-300 text-brandnavy-900 hover:border-forest-600 transition">Obulanaidupalem</button>
+                  <button type="button" onclick="selectVillageFromMap('Dasari Palem')" data-i18n="loc_dasaripalem" class="px-2.5 py-1 rounded-md text-[11.5px] font-medium bg-white border border-cream-300 text-brandnavy-900 hover:border-forest-600 transition">Dasari Palem</button>
+                  <button type="button" onclick="selectVillageFromMap('Vengalayapalem')" data-i18n="loc_vengalayapalem" class="px-2.5 py-1 rounded-md text-[11.5px] font-medium bg-white border border-cream-300 text-brandnavy-900 hover:border-forest-600 transition">Vengalayapalem</button>
+                  <button type="button" onclick="selectVillageFromMap('Ankireddypalem')" data-i18n="loc_ankireddypalem" class="px-2.5 py-1 rounded-md text-[11.5px] font-medium bg-white border border-cream-300 text-brandnavy-900 hover:border-forest-600 transition">Ankireddypalem</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Floating Search Filter Card (Directly Below Hero Row) -->
+        <div class="mt-5 bg-white rounded-2xl p-4 sm:p-5 shadow-float border border-cream-300/90 relative z-30">
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-3.5 items-end">
+              
+              <!-- Location Dropdown -->
+              <div class="sm:col-span-8 lg:col-span-9 min-w-0">
+                <label for="locationSelect" data-i18n="label_location" class="block text-xs font-bold uppercase tracking-wider text-brandnavy-800 mb-1.5">Location</label>
+                <div class="relative min-w-0">
+                  <span class="absolute inset-y-0 left-2.5 flex items-center pointer-events-none text-terracotta-500">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><circle cx="12" cy="11" r="2.5"/></svg>
+                  </span>
+                  <select id="locationSelect" onchange="onLocationChange()" class="w-full max-w-full pl-8 pr-7 py-2.5 bg-cream-50 border border-cream-300 rounded-xl text-[13.5px] font-medium text-brandnavy-900 focus:outline-none focus:border-forest-700 focus:ring-1 focus:ring-forest-700 truncate">
+                    <option value="office" data-i18n="opt_office">Srinivasa Real Estate Consultancy (Official Office)</option>
+                    <option value="Potturu" data-i18n="loc_potturu">Potturu</option>
+                    <option value="Nallapadu Road, Adarsh Nagar" data-i18n="loc_nallapadu">Nallapadu Road, Adarsh Nagar</option>
+                    <option value="Naidu Peta" data-i18n="loc_naidupeta">Naidu Peta</option>
+                    <option value="Obulanaidupalem" data-i18n="loc_obulanaidupalem">Obulanaidupalem</option>
+                    <option value="Dasari Palem" data-i18n="loc_dasaripalem">Dasari Palem</option>
+                    <option value="Vengalayapalem" data-i18n="loc_vengalayapalem">Vengalayapalem</option>
+                    <option value="Ankireddypalem" data-i18n="loc_ankireddypalem">Ankireddypalem</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Search CTA -->
+              <div class="sm:col-span-4 lg:col-span-3">
+                <a href="https://api.whatsapp.com/send/?phone=%2B916300943754&text&type=phone_number&app_absent=0"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   data-i18n="btn_search"
+                   class="block text-center w-full py-2.5 px-5 bg-forest-700 hover:bg-forest-800 text-white font-semibold text-[15px] rounded-xl shadow-xs transition active:scale-95">
+                  Search
+                </a>
+              </div>
+            </div>
+
+            <!-- Selected Village / Official Office Info Bar -->
+            <div id="selectedVillageBanner" class="mt-3 pt-2.5 border-t border-cream-200 flex flex-wrap items-center justify-between gap-2 text-[13px] text-stone-600">
+              <div class="flex items-center gap-2">
+                <span class="inline-block w-2 h-2 rounded-full bg-terracotta-500"></span>
+                <span id="villageInfoText" class="font-medium text-brandnavy-900">Official Office: Srinivasa Real Estate Consultancy • NH-5, Opposite Eenadu Office, Pothuru Katta (16.2682°N, 80.3687°E)</span>
+              </div>
+              <a href="https://www.google.com/local/place/fid/0x3a4a75913c3bbfb3:0x55b128fee70f7bc4/photosphere?iu=https://streetviewpixels-pa.googleapis.com/v1/thumbnail%253Fpanoid=w2p5tRFsHPe4L_GSAseuYw&amp;cb_client=lu.gallery.gps&amp;w=160&amp;h=106&amp;yaw=54.217834&amp;pitch=0&amp;thumbfov=100&amp;ik=CAISFncycDV0UkZzSFBlNExfR1NBc2V1WXc=&amp;vp=DRDfWEI"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 class="inline-flex items-center gap-1 text-forest-700 hover:text-forest-900 font-semibold underline decoration-forest-600/50">
+                <span data-i18n="open_office_streetview">Open Official Office Map &amp; Directions</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+      <!-- ================= 3-ROW ALTERNATING SHOWCASE SECTION ================= -->
+      <div id="showcase-section" class="mt-10 sm:mt-14 space-y-10 sm:space-y-14">
+
+        <!-- Row 1: Image on LEFT (assets/feature-land.png), Information on RIGHT -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-12 items-center bg-white/85 backdrop-blur-xs rounded-3xl p-5 sm:p-8 border border-cream-300/80 shadow-soft">
+          <div class="lg:col-span-6">
+            <div style="border-radius: 36px 14px 36px 14px;" class="overflow-hidden aspect-[16/9] bg-cream-100 border border-cream-300/90 shadow-[0_18px_40px_-10px_rgba(19,42,56,0.22)]">
+              <img src="./assets/feature-land.png" alt="Aerial view of surveyed farmland with boundary markers" class="w-full h-full object-cover transition-transform duration-500 hover:scale-[1.03]" />
+            </div>
+          </div>
+          <div class="lg:col-span-6 space-y-3.5">
+            <span data-i18n="row1_badge" class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-forest-50 border border-forest-200 text-forest-700 font-avant-gothic text-xs font-bold uppercase tracking-[0.12em]">
+              VERIFIED BOUNDARIES &amp; SURVEYS
+            </span>
+            <h2 data-i18n="row1_heading" class="font-cooper-display text-2xl sm:text-3xl font-extrabold text-brandnavy-900 leading-tight">
+              100% Surveyed &amp; Clear-Title Lands
+            </h2>
+            <p data-i18n="row1_desc" class="font-avant-gothic text-[15px] sm:text-base text-brandnavy-800/90 leading-relaxed">
+              Every agricultural, residential, and commercial plot around Pothuru Katta and NH-5 is physically inspected with clear boundary markings, accurate measurement verification, and complete encumbrance-free documentation before listing.
+            </p>
+            <div class="pt-1 flex flex-wrap gap-x-4 gap-y-2 text-[13.5px] font-semibold text-forest-800">
+              <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-terracotta-500"></span><span data-i18n="row1_b1">GPS &amp; FMB Boundary Verification</span></span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-terracotta-500"></span><span data-i18n="row1_b2">Clear Link Documents &amp; Passbooks</span></span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-terracotta-500"></span><span data-i18n="row1_b3">Prime NH-5 &amp; 4 km Radius Plots</span></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 2: Information on LEFT, Image on RIGHT (assets/feature-deal.png) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-12 items-center bg-white/85 backdrop-blur-xs rounded-3xl p-5 sm:p-8 border border-cream-300/80 shadow-soft">
+          <div class="lg:col-span-6 order-2 lg:order-1 space-y-3.5">
+            <span data-i18n="row2_badge" class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-terracotta-500/10 border border-terracotta-500/25 text-terracotta-600 font-avant-gothic text-xs font-bold uppercase tracking-[0.12em]">
+              DIRECT &amp; TRANSPARENT DEALS
+            </span>
+            <h2 data-i18n="row2_heading" class="font-cooper-display text-2xl sm:text-3xl font-extrabold text-brandnavy-900 leading-tight">
+              Trusted Guidance From Site Visit to Registration
+            </h2>
+            <p data-i18n="row2_desc" class="font-avant-gothic text-[15px] sm:text-base text-brandnavy-800/90 leading-relaxed">
+              Whether you are buying your dream plot or selling your land, Srinivasa Real Estate Consultancy connects genuine buyers and sellers directly—ensuring fair market valuation, transparent negotiation, and smooth Sub-Registrar office support.
+            </p>
+            <div class="pt-1 flex flex-wrap gap-x-4 gap-y-2 text-[13.5px] font-semibold text-forest-800">
+              <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-terracotta-500"></span><span data-i18n="row2_b1">Direct Owner-to-Buyer Transparency</span></span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-terracotta-500"></span><span data-i18n="row2_b2">Hassle-Free Legal &amp; Registration Assistance</span></span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-terracotta-500"></span><span data-i18n="row2_b3">Decades of Local Guntur Market Trust</span></span>
+            </div>
+          </div>
+          <div class="lg:col-span-6 order-1 lg:order-2">
+            <div style="border-radius: 36px 14px 36px 14px;" class="overflow-hidden aspect-[16/9] bg-cream-100 border border-cream-300/90 shadow-[0_18px_40px_-10px_rgba(19,42,56,0.22)]">
+              <img src="./assets/feature-deal.png" alt="Transparent buyer and seller agreement handshake with documents" class="w-full h-full object-cover transition-transform duration-500 hover:scale-[1.03]" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 3: Image on LEFT (assets/feature-growth.png), Information on RIGHT -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-12 items-center bg-white/85 backdrop-blur-xs rounded-3xl p-5 sm:p-8 border border-cream-300/80 shadow-soft">
+          <div class="lg:col-span-6">
+            <div style="border-radius: 36px 14px 36px 14px;" class="overflow-hidden aspect-[16/9] bg-cream-100 border border-cream-300/90 shadow-[0_18px_40px_-10px_rgba(19,42,56,0.22)]">
+              <img src="./assets/feature-growth.png" alt="Rising coin stacks with home model showing land appreciation" class="w-full h-full object-cover transition-transform duration-500 hover:scale-[1.03]" />
+            </div>
+          </div>
+          <div class="lg:col-span-6 space-y-3.5">
+            <span data-i18n="row3_badge" class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-forest-50 border border-forest-200 text-forest-700 font-avant-gothic text-xs font-bold uppercase tracking-[0.12em]">
+              HIGH-GROWTH INVESTMENT
+            </span>
+            <h2 data-i18n="row3_heading" class="font-cooper-display text-2xl sm:text-3xl font-extrabold text-brandnavy-900 leading-tight">
+              High-Appreciation Land &amp; Housing Opportunities
+            </h2>
+            <p data-i18n="row3_desc" class="font-avant-gothic text-[15px] sm:text-base text-brandnavy-800/90 leading-relaxed">
+              Invest strategically in fast-developing corridors across Potturu, Nallapadu Road, Obulanaidupalem, and Guntur outskirts—offering strong long-term capital appreciation for open plots, farmlands, and independent house sites.
+            </p>
+            <div class="pt-1 flex flex-wrap gap-x-4 gap-y-2 text-[13.5px] font-semibold text-forest-800">
+              <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-terracotta-500"></span><span data-i18n="row3_b1">Rapid Infrastructure &amp; Highway Growth</span></span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-terracotta-500"></span><span data-i18n="row3_b2">High Return on Investment (ROI)</span></span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-terracotta-500"></span><span data-i18n="row3_b3">Tailored Options for Every Budget</span></span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 3-COLUMN CONTACT ACTION BAR (VISIT US / CALL US / CONTACT US) ================= -->
+  <section id="contact-bar-section" class="bg-white border-b border-cream-300">
+    <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-10 py-10 sm:py-12">
+      <div class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-stone-200">
+        
+        <!-- 1. VISIT US (Location Pin linking to the Official Office Google Photosphere / Place URL) -->
+        <a href="https://www.google.com/local/place/fid/0x3a4a75913c3bbfb3:0x55b128fee70f7bc4/photosphere?iu=https://streetviewpixels-pa.googleapis.com/v1/thumbnail%253Fpanoid=w2p5tRFsHPe4L_GSAseuYw&amp;cb_client=lu.gallery.gps&amp;w=160&amp;h=106&amp;yaw=54.217834&amp;pitch=0&amp;thumbfov=100&amp;ik=CAISFncycDV0UkZzSFBlNExfR1NBc2V1WXc=&amp;vp=DRDfWEI"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="group flex flex-col items-center justify-center text-center py-7 px-6 hover:bg-cream-50/80 transition">
+          <div class="w-14 h-14 rounded-2xl bg-terracotta-500/10 group-hover:bg-terracotta-500/15 flex items-center justify-center mb-3.5 transition-transform group-hover:-translate-y-1">
+            <!-- Solid Orange/Terracotta Location Pin Icon matching reference -->
+            <svg class="w-8 h-8 text-terracotta-500" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M11.54 22.351l.07.04.028.016a.76.76 0 00.723 0l.028-.015.071-.041a16.975 16.975 0 001.144-.742 19.58 19.58 0 002.683-2.282c1.944-1.99 3.963-4.98 3.963-8.827a8.25 8.25 0 00-16.5 0c0 3.846 2.02 6.837 3.963 8.827a19.58 19.58 0 002.682 2.282 16.975 16.975 0 001.145.742zM12 13.5a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd" />
+            </svg>
+          </div>
+          <span data-i18n="card_visit_title" class="font-avant-gothic text-[15px] font-bold tracking-[0.14em] text-stone-600 group-hover:text-brandnavy-900 uppercase">
+            VISIT US
+          </span>
+          <span data-i18n="card_visit_sub" class="mt-1.5 text-sm text-stone-500 group-hover:text-terracotta-600 font-medium">
+            NH-5, Pothuru Katta, Guntur • Open Google Maps
+          </span>
+        </a>
+
+        <!-- 2. CALL US (Phone Icon linking to +91 63009 43754) -->
+        <a href="tel:+916300943754"
+           class="group flex flex-col items-center justify-center text-center py-7 px-6 hover:bg-cream-50/80 transition">
+          <div class="w-14 h-14 rounded-2xl bg-terracotta-500/10 group-hover:bg-terracotta-500/15 flex items-center justify-center mb-3.5 transition-transform group-hover:-translate-y-1">
+            <!-- Solid Orange/Terracotta Phone Receiver Icon matching reference -->
+            <svg class="w-8 h-8 text-terracotta-500" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M1.5 4.5a3 3 0 013-3h1.372c.86 0 1.61.586 1.819 1.42l1.105 4.423a1.875 1.875 0 01-.694 1.955l-1.293.97c-.135.101-.164.249-.126.352a11.285 11.285 0 006.697 6.697c.103.038.25.009.352-.126l.97-1.293a1.875 1.875 0 011.955-.694l4.423 1.105c.834.209 1.42.959 1.42 1.82V19.5a3 3 0 01-3 3h-2.25C8.552 22.5 1.5 15.448 1.5 6.75V4.5z" clip-rule="evenodd" />
+            </svg>
+          </div>
+          <span data-i18n="card_call_title" class="font-avant-gothic text-[15px] font-bold tracking-[0.14em] text-stone-600 group-hover:text-brandnavy-900 uppercase">
+            CALL US
+          </span>
+          <span class="mt-1.5 text-sm text-stone-500 group-hover:text-terracotta-600 font-semibold">
+            +91 63009 43754
+          </span>
+        </a>
+
+        <!-- 3. CONTACT US (Envelope Icon linking to madatalasrinivasreddy3@gmail.com) -->
+        <a href="mailto:madatalasrinivasreddy3@gmail.com?subject=Land%20Inquiry%20-%20Srinivasa%20Real%20Estate%20Consultancy"
+           class="group flex flex-col items-center justify-center text-center py-7 px-6 hover:bg-cream-50/80 transition">
+          <div class="w-14 h-14 rounded-2xl bg-terracotta-500/10 group-hover:bg-terracotta-500/15 flex items-center justify-center mb-3.5 transition-transform group-hover:-translate-y-1">
+            <!-- Outlined Orange/Terracotta Envelope Icon matching reference -->
+            <svg class="w-8 h-8 text-terracotta-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2.2" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.5 6.5L12 13l8.5-6.5" />
+            </svg>
+          </div>
+          <span data-i18n="card_contact_title" class="font-avant-gothic text-[15px] font-bold tracking-[0.14em] text-stone-600 group-hover:text-brandnavy-900 uppercase">
+            CONTACT US
+          </span>
+          <span class="mt-1.5 text-sm text-stone-500 group-hover:text-terracotta-600 font-medium break-all">
+            madatalasrinivasreddy3@gmail.com
+          </span>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER (Clean Brand Bar + WhatsApp CTA) ================= -->
+  <footer class="bg-forest-900 text-cream-100">
+    <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-10 py-8 sm:py-10">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-white flex items-center justify-center p-0.5 overflow-hidden shrink-0">
+            <img src="./assets/logo.png" alt="Srinivasa Real Estate Consultancy Logo" class="w-full h-full object-contain" />
+          </div>
+          <div>
+            <div data-i18n="footer_brand" class="font-cooper-display font-bold text-lg sm:text-xl text-white tracking-tight">SRINIVASA REAL ESTATE CONSULTANCY</div>
+            <div data-i18n="footer_location" class="text-sm text-emerald-300 font-avant-gothic">Pothuru, Guntur District, Andhra Pradesh, 522005</div>
+          </div>
+        </div>
+
+        <!-- Glossy Emerald Pill WhatsApp Button -->
+        <a href="https://api.whatsapp.com/send/?phone=%2B916300943754&text&type=phone_number&app_absent=0"
+           target="_blank"
+           rel="noopener noreferrer"
+           style="background: linear-gradient(180deg, #2EAE5D 0%, #168459 55%, #0F5D4A 100%);"
+           class="inline-flex items-center justify-center gap-2.5 px-6 py-2.5 rounded-full text-white font-bold text-sm sm:text-[15px] tracking-tight border border-emerald-400/50 shadow-[0_6px_22px_rgba(22,132,89,0.45)] hover:shadow-[0_10px_28px_rgba(46,174,93,0.55)] hover:-translate-y-0.5 transition-all active:scale-95 shrink-0 self-start sm:self-auto">
+          <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.477 1.332 4.992L2 22l5.168-1.355a9.926 9.926 0 0 0 4.863 1.27h.004c5.515 0 9.969-4.454 9.969-9.969A9.93 9.93 0 0 0 19.08 4.92 9.914 9.914 0 0 0 12.031 2zm5.816 14.277c-.246.691-1.43 1.324-1.984 1.406-.508.078-1.148.109-1.855-.117-.43-.137-.98-.32-1.684-.625-2.961-1.277-4.895-4.262-5.043-4.457-.148-.195-1.203-1.602-1.203-3.055 0-1.453.762-2.168 1.031-2.465.27-.297.59-.371.785-.371.195 0 .391.004.563.012.18.008.422-.07.66.504.246.59.836 2.039.91 2.188.074.148.121.32.023.516-.098.195-.148.32-.293.492-.148.172-.309.383-.441.516-.148.148-.301.309-.129.605.172.297.766 1.262 1.645 2.043 1.133 1.008 2.086 1.32 2.383 1.469.297.148.469.125.641-.074.172-.195.738-.859.934-1.156.195-.297.391-.246.66-.148.27.098 1.719.813 2.012.961.297.148.492.223.566.348.074.125.074.715-.172 1.406z"/>
+          </svg>
+          <span data-i18n="whatsapp_btn">WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= MODALS ================= -->
+
+  <!-- Village Directory Modal -->
+  <div id="villageModal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-2xl border border-cream-300 space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 data-i18n="modal_dir_title" class="font-cooper-display text-xl font-bold text-brandnavy-900">7 Locations</h3>
+          <p data-i18n="modal_dir_sub" class="text-sm text-stone-600">Guntur District, Andhra Pradesh • Click any locality to focus on the map</p>
+        </div>
+        <button type="button" onclick="closeModal('villageModal')" class="w-8 h-8 rounded-full bg-cream-100 hover:bg-cream-200 flex items-center justify-center text-stone-700">✕</button>
+      </div>
+      <div class="overflow-x-auto border border-cream-300 rounded-xl">
+        <table class="w-full text-left text-sm">
+          <thead class="bg-cream-100 text-brandnavy-900 font-bold border-b border-cream-300">
+            <tr>
+              <th data-i18n="col_locality" class="py-2.5 px-3.5">Location / Locality</th>
+              <th data-i18n="col_action" class="py-2.5 px-3.5 text-right">Action</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-cream-200">
+            <tr class="hover:bg-cream-50">
+              <td class="py-2.5 px-3.5 font-bold text-stone-900" data-i18n="loc_potturu">Potturu</td>
+              <td class="py-2.5 px-3.5 text-right"><button type="button" onclick="selectVillageFromMap('Potturu'); closeModal('villageModal');" data-i18n="btn_select_map" class="text-forest-700 font-bold hover:underline">Select →</button></td>
+            </tr>
+            <tr class="hover:bg-cream-50">
+              <td class="py-2.5 px-3.5 font-bold text-stone-900" data-i18n="loc_nallapadu">Nallapadu Road, Adarsh Nagar</td>
+              <td class="py-2.5 px-3.5 text-right"><button type="button" onclick="selectVillageFromMap('Nallapadu Road, Adarsh Nagar'); closeModal('villageModal');" data-i18n="btn_select_map" class="text-forest-700 font-bold hover:underline">Select →</button></td>
+            </tr>
+            <tr class="hover:bg-cream-50">
+              <td class="py-2.5 px-3.5 font-bold text-stone-900" data-i18n="loc_naidupeta">Naidu Peta</td>
+              <td class="py-2.5 px-3.5 text-right"><button type="button" onclick="selectVillageFromMap('Naidu Peta'); closeModal('villageModal');" data-i18n="btn_select_map" class="text-forest-700 font-bold hover:underline">Select →</button></td>
+            </tr>
+            <tr class="hover:bg-cream-50">
+              <td class="py-2.5 px-3.5 font-bold text-stone-900" data-i18n="loc_obulanaidupalem">Obulanaidupalem</td>
+              <td class="py-2.5 px-3.5 text-right"><button type="button" onclick="selectVillageFromMap('Obulanaidupalem'); closeModal('villageModal');" data-i18n="btn_select_map" class="text-forest-700 font-bold hover:underline">Select →</button></td>
+            </tr>
+            <tr class="hover:bg-cream-50">
+              <td class="py-2.5 px-3.5 font-bold text-stone-900" data-i18n="loc_dasaripalem">Dasari Palem</td>
+              <td class="py-2.5 px-3.5 text-right"><button type="button" onclick="selectVillageFromMap('Dasari Palem'); closeModal('villageModal');" data-i18n="btn_select_map" class="text-forest-700 font-bold hover:underline">Select →</button></td>
+            </tr>
+            <tr class="hover:bg-cream-50">
+              <td class="py-2.5 px-3.5 font-bold text-stone-900" data-i18n="loc_vengalayapalem">Vengalayapalem</td>
+              <td class="py-2.5 px-3.5 text-right"><button type="button" onclick="selectVillageFromMap('Vengalayapalem'); closeModal('villageModal');" data-i18n="btn_select_map" class="text-forest-700 font-bold hover:underline">Select →</button></td>
+            </tr>
+            <tr class="hover:bg-cream-50">
+              <td class="py-2.5 px-3.5 font-bold text-stone-900" data-i18n="loc_ankireddypalem">Ankireddypalem</td>
+              <td class="py-2.5 px-3.5 text-right"><button type="button" onclick="selectVillageFromMap('Ankireddypalem'); closeModal('villageModal');" data-i18n="btn_select_map" class="text-forest-700 font-bold hover:underline">Select →</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= APPLICATION LOGIC & BILINGUAL SCRIPT ================= -->
+  <script>
+    const VILLAGE_META = {
+      "office": "Official Office: Srinivasa Real Estate Consultancy • NH-5, Opposite Eenadu Office, Pothuru Katta (16.2682°N, 80.3687°E)",
+      "Potturu": "Potturu • Central Hub (0 km) • Guntur Rural, Andhra Pradesh",
+      "Nallapadu Road, Adarsh Nagar": "Nallapadu Road, Adarsh Nagar • Prime Developing Corridor • Guntur",
+      "Naidu Peta": "Naidu Peta • Connected Suburban Locality • Guntur",
+      "Obulanaidupalem": "Obulanaidupalem • Approx. 1.5 – 2 km • East / Southeast from Potturu",
+      "Dasari Palem": "Dasari Palem • Approx. 3 km • Southwest from Potturu",
+      "Vengalayapalem": "Vengalayapalem • Approx. 3 km • North from Potturu",
+      "Ankireddypalem": "Ankireddypalem • Approx. 3.7 km • Northeast from Potturu"
+    };
+
+    const VILLAGE_META_TE = {
+      "office": "అధికారిక కార్యాలయం: శ్రీనివాస రియల్ ఎస్టేట్ కన్సల్టెన్సీ • NH-5, ఈనాడు ఆఫీస్ ఎదురు, పోతూరు కట్ట",
+      "Potturu": "పోతూరు • ప్రధాన కేంద్రం (0 కి.మీ) • గుంటూరు రూరల్, ఆంధ్రప్రదేశ్",
+      "Nallapadu Road, Adarsh Nagar": "నల్లపాడు రోడ్, ఆదర్శ్ నగర్ • ప్రధాన అభివృద్ధి చెందుతున్న కారిడార్ • గుంటూరు",
+      "Naidu Peta": "నాయుడు పేట • అనుసంధానమైన ప్రాంతం • గుంటూరు",
+      "Obulanaidupalem": "ఓబులనాయుడుపాలెం • సుమారు 1.5 – 2 కి.మీ • పోతూరు నుండి తూర్పు / ఆగ్నేయం",
+      "Dasari Palem": "దాసరి పాలెం • సుమారు 3 కి.మీ • పోతూరు నుండి నైరుతి",
+      "Vengalayapalem": "వెంగళాయపాలెం • సుమారు 3 కి.మీ • పోతూరు నుండి ఉత్తరం",
+      "Ankireddypalem": "అంకిరెడ్డిపాలెం • సుమారు 3.7 కి.మీ • పోతూరు నుండి ఈశాన్యం"
+    };
+
+    const VILLAGE_MAP_QUERIES = {
+      "office": { q: "16.2682303,80.3686598", z: 18 },
+      "Potturu": { q: "16.2650348,80.3647616", z: 15 },
+      "Nallapadu Road, Adarsh Nagar": { q: "Adarsh+Nagar,Nallapadu+Road,Guntur,Andhra+Pradesh", z: 15 },
+      "Naidu Peta": { q: "Naidu+Peta,Guntur,Andhra+Pradesh", z: 15 },
+      "Obulanaidupalem": { q: "Obulanaidupalem,Guntur,Andhra+Pradesh", z: 15 },
+      "Dasari Palem": { q: "Dasaripalem,Guntur,Andhra+Pradesh", z: 15 },
+      "Vengalayapalem": { q: "Vengalayapalem,Guntur,Andhra+Pradesh", z: 15 },
+      "Ankireddypalem": { q: "Ankireddypalem,Guntur,Andhra+Pradesh", z: 15 }
+    };
+
+    const LOCATION_I18N_KEYS = {
+      "office": "loc_office_pill",
+      "Potturu": "loc_potturu",
+      "Nallapadu Road, Adarsh Nagar": "loc_nallapadu",
+      "Naidu Peta": "loc_naidupeta",
+      "Obulanaidupalem": "loc_obulanaidupalem",
+      "Dasari Palem": "loc_dasaripalem",
+      "Vengalayapalem": "loc_vengalayapalem",
+      "Ankireddypalem": "loc_ankireddypalem"
+    };
+
+    const TRANSLATIONS = {
+      en: {
+        brand_main: "SRINIVASA",
+        brand_sub: "REAL ESTATE CONSULTANCY",
+        footer_brand: "SRINIVASA REAL ESTATE CONSULTANCY",
+        footer_location: "Pothuru, Guntur District, Andhra Pradesh, 522005",
+        row1_badge: "VERIFIED BOUNDARIES & SURVEYS",
+        row1_heading: "100% Surveyed & Clear-Title Lands",
+        row1_desc: "Every agricultural, residential, and commercial plot around Pothuru Katta and NH-5 is physically inspected with clear boundary markings, accurate measurement verification, and complete encumbrance-free documentation before listing.",
+        row1_b1: "GPS & FMB Boundary Verification",
+        row1_b2: "Clear Link Documents & Passbooks",
+        row1_b3: "Prime NH-5 & 4 km Radius Plots",
+        row2_badge: "DIRECT & TRANSPARENT DEALS",
+        row2_heading: "Trusted Guidance From Site Visit to Registration",
+        row2_desc: "Whether you are buying your dream plot or selling your land, Srinivasa Real Estate Consultancy connects genuine buyers and sellers directly—ensuring fair market valuation, transparent negotiation, and smooth Sub-Registrar office support.",
+        row2_b1: "Direct Owner-to-Buyer Transparency",
+        row2_b2: "Hassle-Free Legal & Registration Assistance",
+        row2_b3: "Decades of Local Guntur Market Trust",
+        row3_badge: "HIGH-GROWTH INVESTMENT",
+        row3_heading: "High-Appreciation Land & Housing Opportunities",
+        row3_desc: "Invest strategically in fast-developing corridors across Potturu, Nallapadu Road, Obulanaidupalem, and Guntur outskirts—offering strong long-term capital appreciation for open plots, farmlands, and independent house sites.",
+        row3_b1: "Rapid Infrastructure & Highway Growth",
+        row3_b2: "High Return on Investment (ROI)",
+        row3_b3: "Tailored Options for Every Budget",
+        nav_buy: "Buy Lands",
+        nav_sell: "Sell Your Land",
+        nav_gis: "Official Office Map",
+        nav_resources: "4 km Locations",
+        nav_contact: "Contact",
+        whatsapp_btn: "WhatsApp",
+        signin_btn: "Sign In",
+        video_live_tag: "Pothuru • Guntur",
+        video_badge: "NH-5, Opposite Eenadu Office, Pothuru Katta, Guntur - 5",
+        hero_kicker: "Trusted Land & Plot Consultancy",
+        hero_title_part1: "Find and Invest in",
+        hero_title_highlight: "Prime Land Plots",
+        hero_subtitle: "Explore verified, surveyed lands for agricultural, residential, and commercial use around Pothuru (Potturu) & Guntur.",
+        tab_buy: "Buy Land",
+        tab_sell: "Sell Your Land",
+        nearby_badge: "7 Locations",
+        label_location: "Location",
+        label_price_range: "Price Range",
+        label_land_size: "Land Size",
+        label_zoning: "Zoning",
+        btn_search: "Search",
+        open_office_streetview: "Open Official Office Map & Directions",
+        map_card_title: "SRINIVASA REAL ESTATE CONSULTANCY — Official Office",
+        map_open_btn: "Street View / Directions",
+        quick_map_focus: "Quick Map Focus:",
+        official_office_pin: "Official Office Pin",
+        opt_office: "Srinivasa Real Estate Consultancy (Official Office)",
+        loc_office_pill: "Official Office",
+        loc_potturu: "Potturu",
+        loc_nallapadu: "Nallapadu Road, Adarsh Nagar",
+        loc_naidupeta: "Naidu Peta",
+        loc_obulanaidupalem: "Obulanaidupalem",
+        loc_dasaripalem: "Dasari Palem",
+        loc_vengalayapalem: "Vengalayapalem",
+        loc_ankireddypalem: "Ankireddypalem",
+        modal_dir_title: "7 Locations",
+        modal_dir_sub: "Guntur District, Andhra Pradesh • Click any locality to focus on the map",
+        col_locality: "Location / Locality",
+        col_action: "Action",
+        btn_select_map: "Select →",
+        card_visit_title: "VISIT US",
+        card_visit_sub: "NH-5, Pothuru Katta, Guntur • Open Google Maps",
+        card_call_title: "CALL US",
+        card_contact_title: "CONTACT US",
+        footer_about: "Specializing in 100% surveyed, clear-title agricultural, residential, and commercial land investments across Pothuru and surrounding villages within a 4 km radius.",
+        footer_col1_title: "4 km Radius Villages",
+        footer_col2_title: "Nearby Localities"
+      },
+      te: {
+        brand_main: "శ్రీనివాస",
+        brand_sub: "రియల్ ఎస్టేట్ కన్సల్టెన్సీ",
+        footer_brand: "శ్రీనివాస రియల్ ఎస్టేట్ కన్సల్టెన్సీ",
+        footer_location: "పోతూరు, గుంటూరు జిల్లా, ఆంధ్రప్రదేశ్, 522005",
+        row1_badge: "ధృవీకరించబడిన హద్దులు & సర్వేలు",
+        row1_heading: "100% సర్వే చేయబడిన & స్పష్టమైన టైటిల్ భూములు",
+        row1_desc: "పోతూరు కట్ట మరియు NH-5 పరిసరాలలోని ప్రతి వ్యవసాయ, నివాస మరియు వాణిజ్య ప్లాట్‌ను స్పష్టమైన హద్దులు, ఖచ్చితమైన కొలతలు మరియు పూర్తి లింక్ డాక్యుమెంట్లతో పరిశీలించిన తర్వాతే జాబితా చేయబడుతుంది.",
+        row1_b1: "GPS & FMB హద్దుల నిర్ధారణ",
+        row1_b2: "స్పష్టమైన లింక్ డాక్యుమెంట్లు & పాస్‌బుక్స్",
+        row1_b3: "NH-5 & 4 కి.మీ పరిధిలో ప్రధాన ప్లాట్లు",
+        row2_badge: "ప్రత్యక్ష & పారదర్శక ఒప్పందాలు",
+        row2_heading: "సైట్ విజిట్ నుండి రిజిస్ట్రేషన్ వరకు నమ్మకమైన మార్గదర్శకత్వం",
+        row2_desc: "మీరు ప్లాట్ కొనుగోలు చేసినా లేదా భూమి అమ్మదలిచినా, శ్రీనివాస రియల్ ఎస్టేట్ కన్సల్టెన్సీ యజమానులు మరియు కొనుగోలుదారులను నేరుగా కలుపుతూ న్యాయమైన ధర, పారదర్శక చర్చలు మరియు సబ్-రిజిస్ట్రార్ ఆఫీస్ సహాయాన్ని అందిస్తుంది.",
+        row2_b1: "యజమాని నుండి కొనుగోలుదారుకు ప్రత్యక్ష పారదర్శకత",
+        row2_b2: "ఇబ్బంది లేని లీగల్ & రిజిస్ట్రేషన్ సహాయం",
+        row2_b3: "గుంటూరు మార్కెట్‌లో దశాబ్దాల నమ్మకం",
+        row3_badge: "అధిక వృద్ధి పెట్టుబడి అవకాశాలు",
+        row3_heading: "అధిక విలువ పెరిగే భూమి & నివాస స్థలాలు",
+        row3_desc: "పోతూరు, నల్లపాడు రోడ్, ఓబులనాయుడుపాలెం మరియు గుంటూరు శివారు ప్రాంతాలలో వేగంగా అభివృద్ధి చెందుతున్న కారిడార్లలో పెట్టుబడి పెట్టండి — ఓపెన్ ప్లాట్లు, వ్యవసాయ భూములు మరియు ఇంటి స్థలాలకు దీర్ఘకాలిక వృద్ధి.",
+        row3_b1: "వేగవంతమైన మౌలిక సదుపాయాలు & హైవే అభివృద్ధి",
+        row3_b2: "పెట్టుబడిపై అధిక రాబడి (ROI)",
+        row3_b3: "ప్రతి బడ్జెట్‌కు తగిన ఎంపికలు",
+        nav_buy: "భూములు కొనండి",
+        nav_sell: "మీ భూమి అమ్మండి",
+        nav_gis: "ఆఫీస్ మ్యాప్",
+        nav_resources: "4 కి.మీ ప్రాంతాలు",
+        nav_contact: "సంప్రదించండి",
+        whatsapp_btn: "వాట్సాప్",
+        signin_btn: "సైన్ ఇన్",
+        video_live_tag: "పోతూరు • గుంటూరు",
+        video_badge: "NH-5, ఈనాడు ఆఫీస్ ఎదురు, పోతూరు కట్ట, గుంటూరు - 5",
+        hero_kicker: "నమ్మకమైన భూమి & ప్లాట్ల కన్సల్టెన్సీ",
+        hero_title_part1: "కనుగొనండి మరియు పెట్టుబడి పెట్టండి —",
+        hero_title_highlight: "ప్రధాన భూమి ప్లాట్లు",
+        hero_subtitle: "వ్యవసాయ, నివాస మరియు వాణిజ్య అవసరాల కోసం ధృవీకరించబడిన, సర్వే చేయబడిన భూములను అన్వేషించండి.",
+        tab_buy: "భూమి కొనండి",
+        tab_sell: "భూమి అమ్మండి",
+        nearby_badge: "7 ప్రాంతాలు",
+        label_location: "ప్రాంతం",
+        label_price_range: "ధర పరిధి",
+        label_land_size: "భూమి విస్తీర్ణం",
+        label_zoning: "జోనింగ్",
+        btn_search: "వెతకండి",
+        open_office_streetview: "అధికారిక ఆఫీస్ మ్యాప్ & దిశలు చూడండి",
+        map_card_title: "శ్రీనివాస రియల్ ఎస్టేట్ కన్సల్టెన్సీ — అధికారిక కార్యాలయం",
+        map_open_btn: "స్ట్రీట్ వ్యూ / రూట్",
+        quick_map_focus: "త్వరిత మ్యాప్ ఫోకస్:",
+        official_office_pin: "అధికారిక ఆఫీస్ పిన్",
+        opt_office: "శ్రీనివాస రియల్ ఎస్టేట్ కన్సల్టెన్సీ (అధికారిక కార్యాలయం)",
+        loc_office_pill: "అధికారిక కార్యాలయం",
+        loc_potturu: "పోతూరు",
+        loc_nallapadu: "నల్లపాడు రోడ్, ఆదర్శ్ నగర్",
+        loc_naidupeta: "నాయుడు పేట",
+        loc_obulanaidupalem: "ఓబులనాయుడుపాలెం",
+        loc_dasaripalem: "దాసరి పాలెం",
+        loc_vengalayapalem: "వెంగళాయపాలెం",
+        loc_ankireddypalem: "అంకిరెడ్డిపాలెం",
+        modal_dir_title: "7 ప్రాంతాలు",
+        modal_dir_sub: "గుంటూరు జిల్లా, ఆంధ్రప్రదేశ్ • మ్యాప్‌లో చూడటానికి ఏదైనా ప్రాంతాన్ని క్లిక్ చేయండి",
+        col_locality: "ప్రాంతం పేరు",
+        col_action: "ఎంచుకోండి",
+        btn_select_map: "ఎంచుకోండి →",
+        card_visit_title: "మమ్మల్ని సందర్శించండి",
+        card_visit_sub: "NH-5, పోతూరు కట్ట, గుంటూరు • గూగుల్ మ్యాప్స్",
+        card_call_title: "మాకు కాల్ చేయండి",
+        card_contact_title: "సంప్రదించండి (ఇమెయిల్)",
+        footer_about: "పోతూరు మరియు 4 కి.మీ పరిధిలోని పరిసర గ్రామాలలో 100% సర్వే చేయబడిన, స్పష్టమైన టైటిల్ కలిగిన వ్యవసాయ, నివాస మరియు వాణిజ్య భూముల పెట్టుబడులలో ప్రత్యేకత.",
+        footer_col1_title: "4 కి.మీ పరిధిలోని గ్రామాలు",
+        footer_col2_title: "సమీప ప్రాంతాలు"
+      }
+    };
+
+    let currentLang = 'en';
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+
+      const enBtn = document.getElementById('langEnBtn');
+      const teBtn = document.getElementById('langTeBtn');
+      const heroTitle = document.getElementById('heroTitle');
+
+      if (lang === 'en') {
+        enBtn.className = "px-3 py-1 rounded-full text-xs font-bold transition bg-brandnavy-900 text-white cursor-pointer";
+        teBtn.className = "px-3 py-1 rounded-full text-xs font-bold transition text-brandnavy-800 hover:text-forest-700 cursor-pointer";
+        document.title = "Srinivasa Real Estate Consultancy | Pothuru & Guntur Prime Land Plots";
+        if (heroTitle) {
+          heroTitle.className = "font-cooper-display text-4xl sm:text-5xl lg:text-[58px] font-extrabold text-brandnavy-900 leading-[1.06]";
+        }
+      } else {
+        teBtn.className = "px-3 py-1 rounded-full text-xs font-bold transition bg-brandnavy-900 text-white cursor-pointer";
+        enBtn.className = "px-3 py-1 rounded-full text-xs font-bold transition text-brandnavy-800 hover:text-forest-700 cursor-pointer";
+        document.title = "శ్రీనివాస రియల్ ఎస్టేట్ కన్సల్టెన్సీ | పోతూరు & గుంటూరు భూమి ప్లాట్లు";
+        if (heroTitle) {
+          heroTitle.className = "font-cooper-display text-3xl sm:text-[38px] lg:text-[44px] font-bold text-brandnavy-900 leading-[1.24]";
+        }
+      }
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (TRANSLATIONS[lang] && TRANSLATIONS[lang][key]) {
+          el.textContent = TRANSLATIONS[lang][key];
+        }
+      });
+
+      // Also update the dynamic village info bar in the active language
+      const selectedLocation = document.getElementById('locationSelect').value;
+      const metaDict = lang === 'te' ? VILLAGE_META_TE : VILLAGE_META;
+      document.getElementById('villageInfoText').textContent = metaDict[selectedLocation] || metaDict["office"];
+
+      showToast(lang === 'en' ? "Language switched to English" : "భాష తెలుగులోకి మార్చబడింది");
+    }
+
+    function onLocationChange() {
+      const selectedLocation = document.getElementById('locationSelect').value;
+      const metaDict = currentLang === 'te' ? VILLAGE_META_TE : VILLAGE_META;
+      document.getElementById('villageInfoText').textContent = metaDict[selectedLocation] || metaDict["office"];
+
+      const mapFrame = document.getElementById('pothuruMapFrame');
+      if (mapFrame) {
+        const target = VILLAGE_MAP_QUERIES[selectedLocation] || VILLAGE_MAP_QUERIES["office"];
+        mapFrame.src = `https://www.google.com/maps?q=${target.q}&z=${target.z}&output=embed`;
+      }
+    }
+
+    function selectVillageFromMap(villageName) {
+      const select = document.getElementById('locationSelect');
+      select.value = villageName;
+      onLocationChange();
+      const key = LOCATION_I18N_KEYS[villageName];
+      const label = (key && TRANSLATIONS[currentLang] && TRANSLATIONS[currentLang][key]) || villageName;
+      showToast(currentLang === 'te' ? `మ్యాప్ ఫోకస్: ${label}` : `Focused map on ${label}`);
+    }
+
+    function setHeroTab(tab) {
+      const buyBtn = document.getElementById('tabBuyLand');
+      if (tab === 'buy' && buyBtn) {
+        buyBtn.className = "px-5 py-2.5 rounded-xl bg-brandnavy-900 text-white text-sm sm:text-[15px] font-semibold shadow-xs transition";
+        const locationSelect = document.getElementById('locationSelect');
+        if (locationSelect) locationSelect.focus();
+      }
+    }
+
+    function resetAllFilters() {
+      document.getElementById('locationSelect').value = 'office';
+      onLocationChange();
+    }
+
+    function openVillageDirectoryModal() {
+      document.getElementById('villageModal').classList.remove('hidden');
+    }
+
+    function closeModal(modalId) {
+      document.getElementById(modalId).classList.add('hidden');
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    }
+
+    let toastTimeout;
+    function showToast(msg) {
+      const banner = document.getElementById('toastBanner');
+      const text = document.getElementById('toastMessage');
+      text.textContent = msg;
+      banner.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        banner.classList.remove('translate-y-4', 'opacity-0');
+      });
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        banner.classList.add('translate-y-4', 'opacity-0');
+        setTimeout(() => banner.classList.add('hidden'), 300);
+      }, 3400);
+    }
+
+    // Continuous non-stop video playback enforcement
+    function ensureEndlessVideo() {
+      const introVideo = document.getElementById('brandIntroVideo');
+      if (!introVideo) return;
+      introVideo.muted = true;
+      introVideo.loop = true;
+      introVideo.playsInline = true;
+
+      const tryPlay = () => {
+        if (introVideo.paused) {
+          introVideo.play().catch(() => {});
+        }
+      };
+
+      tryPlay();
+      introVideo.addEventListener('ended', () => {
+        introVideo.currentTime = 0;
+        tryPlay();
+      });
+      introVideo.addEventListener('pause', () => {
+        if (!document.hidden) {
+          tryPlay();
+        }
+      });
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) {
+          tryPlay();
+        }
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      onLocationChange();
+      ensureEndlessVideo();
+    });
+
+    window.addEventListener('click', (e) => {
+      const villageModal = document.getElementById('villageModal');
+      if (villageModal && e.target === villageModal) closeModal('villageModal');
+    });
+  </script>
+</body>
+</html>
